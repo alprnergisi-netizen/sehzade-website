@@ -1,0 +1,86 @@
+#!/bin/bash
+
+# Sehzade SEO Quick Setup Script
+# This script helps verify your SEO implementation is ready
+
+echo "🔍 Sehzade SEO Implementation Verification"
+echo "=========================================="
+echo ""
+
+# Check required files exist
+echo "✓ Checking required files..."
+files=(
+  "public/robots.txt"
+  "src/app/sitemap.ts"
+  "src/app/manifest.ts"
+  "src/app/opengraph-image.tsx"
+  "src/lib/seo-metadata.ts"
+  "src/app/layout.tsx"
+  "src/app/page.tsx"
+  "src/app/menu/page.tsx"
+  "src/app/order/page.tsx"
+  "src/app/careers/page.tsx"
+)
+
+for file in "${files[@]}"; do
+  if [ -f "$file" ]; then
+    echo "  ✅ $file"
+  else
+    echo "  ❌ $file (MISSING)"
+  fi
+done
+
+echo ""
+echo "📋 Manual Configuration Checklist:"
+echo "=================================="
+echo ""
+echo "Required actions to reach 95% SEO score:"
+echo ""
+echo "1. UPDATE BUSINESS INFORMATION"
+echo "   File: src/lib/seo-metadata.ts"
+echo "   • BUSINESS_INFO.address.streetAddress"
+echo "   • BUSINESS_INFO.address.postalCode"
+echo "   • BUSINESS_INFO.phone"
+echo "   • BUSINESS_INFO.email"
+echo "   • BUSINESS_INFO.socialMedia (Facebook, Instagram)"
+echo ""
+echo "2. CREATE IMAGES (Save to public/)"
+echo "   • og-image.png (1200x630px) - Social sharing"
+echo "   • favicon.ico (32x32px)"
+echo "   • icon-192.png (192x192px) - Mobile"
+echo "   • icon-512.png (512x512px) - PWA"
+echo ""
+echo "3. GOOGLE SEARCH CONSOLE"
+echo "   • Go to https://search.google.com/search-console"
+echo "   • Add property: https://sehzade.com.au"
+echo "   • Verify ownership (DNS/file/Google Tag Manager)"
+echo "   • Submit sitemap: https://sehzade.com.au/sitemap.xml"
+echo ""
+echo "4. GOOGLE BUSINESS PROFILE"
+echo "   • Go to https://business.google.com"
+echo "   • Claim your location"
+echo "   • Verify address"
+echo "   • Add photos & hours"
+echo ""
+echo "5. BING WEBMASTER TOOLS"
+echo "   • Go to https://www.bing.com/webmasters"
+echo "   • Add site and verify"
+echo "   • Submit sitemap"
+echo ""
+echo "6. GOOGLE ANALYTICS (Optional but recommended)"
+echo "   • Set up Google Analytics 4"
+echo "   • Track page views, conversions"
+echo ""
+echo "7. VERIFY STRUCTURED DATA"
+echo "   • https://search.google.com/test/rich-results"
+echo "   • https://validator.schema.org/"
+echo ""
+echo "8. TEST PERFORMANCE"
+echo "   • https://pagespeed.web.dev/?url=https://sehzade.com.au"
+echo "   • Target: 95+ Performance score"
+echo ""
+echo "📁 Documentation:"
+echo "   • SEO-OPTIMIZATION-GUIDE.md - Full checklist"
+echo "   • SEO-IMPLEMENTATION-SUMMARY.md - Technical overview"
+echo ""
+echo "🚀 Next step: Run 'bun dev' and test locally"

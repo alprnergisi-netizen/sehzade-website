@@ -1,0 +1,12 @@
+# Sehzade Turkish Cuisine - robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /*.json$
+Disallow: /api/
+
+# Sitemap URL
+Sitemap: https://sehzade.com.au/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 1
